@@ -1,16 +1,31 @@
 <script lang="ts">
+	import ChatFormPickerCommand from './ChatFormPickerCommand.svelte';
 	import ChatFormPickerMcpPrompts from './ChatFormPickerMcpPrompts/ChatFormPickerMcpPrompts.svelte';
-	import ChatFormPickerMcpResources from './ChatFormPickerMcpResources.svelte';
-	import type { GetPromptResult, MCPPromptInfo } from '$lib/types';
+	import ChatFormPickerMention from './ChatFormPickerMention.svelte';
+	import type {
+		ChatFormCommand,
+		FileMentionEntry,
+		GetPromptResult,
+		MCPPromptInfo
+	} from '$lib/types';
 
 	interface Props {
+		/** What every picker's popover floats by. */
+		anchor?: HTMLElement | null;
+		isCommandPickerOpen?: boolean;
+		commandQuery?: string;
+		commands?: ChatFormCommand[];
 		isPromptPickerOpen?: boolean;
 		promptSearchQuery?: string;
-		isInlineResourcePickerOpen?: boolean;
-		resourceSearchQuery?: string;
+		isMentionPickerOpen?: boolean;
+		mentionQuery?: string;
+		scopePath?: string | null;
+		onCommandPickerClose?: () => void;
+		onCommandSelect?: (command: ChatFormCommand) => void;
 		onPromptPickerClose?: () => void;
-		onInlineResourcePickerClose?: () => void;
-		onInlineResourceSelect?: () => void;
+		onMentionPickerClose?: () => void;
+		onMentionOpened?: () => void;
+		onMentionSelect?: (entry: FileMentionEntry) => void;
 		onPromptLoadStart?: (
 			placeholderId: string,
 			promptInfo: MCPPromptInfo,
@@ -18,36 +33,44 @@
 		) => void;
 		onPromptLoadComplete?: (placeholderId: string, result: GetPromptResult) => void;
 		onPromptLoadError?: (placeholderId: string, error: string) => void;
-		onInlineResourceBrowse?: () => void;
 	}
 
 	let {
+		anchor,
+		commandQuery,
+		commands = [],
+		isCommandPickerOpen,
+		isMentionPickerOpen,
 		isPromptPickerOpen,
-		promptSearchQuery,
-		isInlineResourcePickerOpen,
-		resourceSearchQuery,
-		onPromptPickerClose,
-		onInlineResourcePickerClose,
-		onInlineResourceSelect,
-		onPromptLoadStart,
+		mentionQuery,
+		onCommandPickerClose,
+		onCommandSelect,
+		onMentionOpened,
+		onMentionPickerClose,
+		onMentionSelect,
 		onPromptLoadComplete,
 		onPromptLoadError,
-		onInlineResourceBrowse
+		onPromptLoadStart,
+		onPromptPickerClose,
+		promptSearchQuery,
+		scopePath
 	}: Props = $props();
 
+	let commandPickerRef: ChatFormPickerCommand | undefined = $state(undefined);
 	let promptPickerRef: ChatFormPickerMcpPrompts | undefined = $state(undefined);
-	let resourcePickerRef: ChatFormPickerMcpResources | undefined = $state(undefined);
+	let mentionPickerRef: ChatFormPickerMention | undefined = $state(undefined);
 
-	/**
-	 * Delegates keyboard events to the active picker child.
-	 * Returns true if the event was handled.
-	 */
+	/** Delegate keyboard events to the active picker child; true if handled. */
 	export function handleKeydown(event: KeyboardEvent): boolean {
+		if (isCommandPickerOpen && commandPickerRef?.handleKeydown(event)) {
+			return true;
+		}
+
 		if (isPromptPickerOpen && promptPickerRef?.handleKeydown(event)) {
 			return true;
 		}
 
-		if (isInlineResourcePickerOpen && resourcePickerRef?.handleKeydown(event)) {
+		if (isMentionPickerOpen && mentionPickerRef?.handleKeydown(event)) {
 			return true;
 		}
 
@@ -55,21 +78,34 @@
 	}
 </script>
 
-<ChatFormPickerMcpPrompts
-	bind:this={promptPickerRef}
-	isOpen={isPromptPickerOpen}
-	searchQuery={promptSearchQuery}
-	onClose={onPromptPickerClose}
-	{onPromptLoadStart}
-	{onPromptLoadComplete}
-	{onPromptLoadError}
+<ChatFormPickerCommand
+	bind:this={commandPickerRef}
+	{commands}
+	customAnchor={anchor}
+	isOpen={isCommandPickerOpen ?? false}
+	onClose={onCommandPickerClose ?? (() => {})}
+	onSelect={onCommandSelect ?? (() => {})}
+	query={commandQuery ?? ''}
 />
 
-<ChatFormPickerMcpResources
-	bind:this={resourcePickerRef}
-	isOpen={isInlineResourcePickerOpen}
-	searchQuery={resourceSearchQuery}
-	onClose={onInlineResourcePickerClose}
-	onResourceSelect={onInlineResourceSelect}
-	onBrowse={onInlineResourceBrowse}
+<ChatFormPickerMcpPrompts
+	bind:this={promptPickerRef}
+	customAnchor={anchor}
+	isOpen={isPromptPickerOpen}
+	onClose={onPromptPickerClose}
+	{onPromptLoadComplete}
+	{onPromptLoadError}
+	{onPromptLoadStart}
+	searchQuery={promptSearchQuery}
+/>
+
+<ChatFormPickerMention
+	bind:this={mentionPickerRef}
+	customAnchor={anchor}
+	isOpen={isMentionPickerOpen ?? false}
+	onClose={onMentionPickerClose ?? (() => {})}
+	onOpened={onMentionOpened}
+	onSelect={onMentionSelect ?? (() => {})}
+	query={mentionQuery ?? ''}
+	scopePath={scopePath ?? null}
 />

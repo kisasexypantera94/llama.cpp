@@ -1,23 +1,39 @@
 export {
+	AttachmentLabel,
 	AttachmentType,
 	AttachmentMenuItemId,
 	AttachmentItemEnabledWhen,
-	AttachmentAction,
-	AttachmentItemVisibleWhen
+	AttachmentAction
 } from './attachment.enums';
 
-export { AgenticSectionType, ContinueIntentKind, ToolCallType } from './agentic.enums';
+export {
+	AgenticSectionType,
+	ContinueIntentKind,
+	DiffLineKind,
+	ToolResultKind,
+	ToolCallType
+} from './agentic.enums';
 
 export {
 	ChatMessageStatsView,
+	ChatMessageStatisticsMode,
+	StreamConnectionState,
 	ContentPartType,
 	ConversationSelectionMode,
 	ErrorDialogType,
 	MessageRole,
 	MessageType,
 	PdfViewMode,
-	ReasoningFormat
+	ReasoningFormat,
+	ChatFormCommandAction,
+	FileMentionEntryType
 } from './chat.enums';
+
+export { SessionRecordType } from './conversation-import.enums';
+
+export { BooleanString } from './boolean-string.enums';
+
+export { ReasoningEffort } from './reasoning-effort.enums';
 
 export {
 	FileTypeCategory,
@@ -29,16 +45,18 @@ export {
 	FileExtensionAudio,
 	FileExtensionPdf,
 	FileExtensionText,
-	MimeTypePrefix,
-	MimeTypeIncludes,
-	UriPattern,
 	MimeTypeApplication,
 	MimeTypeAudio,
 	MimeTypeVideo,
 	MimeTypeImage,
+	MimeTypePrefix,
+	MimeTypeIncludes,
+	UriPattern,
 	MimeTypeText,
 	SpecialFileType
 } from './files.enums';
+
+export { HfEntryType, HfModelSort, SidecarForm } from './huggingface.enums';
 
 export {
 	MCPConnectionPhase,
@@ -50,14 +68,55 @@ export {
 	JsonSchemaType
 } from './mcp.enums';
 
-export { ModelModality } from './model.enums';
+export {
+	ModelAuxSidecar,
+	ModelCapability,
+	ModelDraftSidecar,
+	ModelModality,
+	ModelSelectableFileKind
+} from './model.enums';
 
-export { ServerRole, ServerModelStatus } from './server.enums';
+export {
+	ModelDownloadConfirmAction,
+	ModelDownloadStopRequest,
+	ModelGroupKind,
+	ModelRowDownloadState,
+	ModelsTableGroupKind,
+	ModelsTableSortKey
+} from './model.enums';
+
+export {
+	ServerRole,
+	ServerModelSource,
+	ServerModelStatus,
+	ServerModelsSseEventType
+} from './server.enums';
 
 export { ParameterSource, SyncableParameterType, SettingsFieldType } from './settings.enums';
 
-export { ColorMode, HtmlInputType, McpPromptVariant, TooltipSide, UrlProtocol } from './ui.enums';
+export {
+	ColorLevel,
+	ColorMode,
+	HtmlInputType,
+	McpPromptVariant,
+	MenuKind,
+	ScrollCarouselVariant,
+	SidebarAction,
+	SidebarSectionKind,
+	TooltipSide,
+	UrlProtocol
+} from './ui.enums';
 
 export { KeyboardKey } from './keyboard.enums';
 
-export { ToolSource, ToolPermissionDecision, ToolResponseField } from './tools.enums';
+export {
+	BuiltInTool,
+	GlobSearchType,
+	SearchChatsMessageSelection,
+	SearchChatsOrder,
+	ToolSource,
+	ToolPermissionDecision,
+	ToolResponseField
+} from './tools.enums';
+
+export { SplashOrientation } from './splash.enums';
